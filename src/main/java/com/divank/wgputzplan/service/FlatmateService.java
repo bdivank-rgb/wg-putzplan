@@ -51,7 +51,7 @@ public class FlatmateService {
        }
        return null;
    }
-   private Boolean deleteFlatmate(Long id){
+   public Boolean deleteFlatmate(Long id){
       Boolean isFlatmate= flatmateRepository.existsById(id);
 
       if(!isFlatmate){
