@@ -21,8 +21,8 @@ public class PlanController {
     }
 
     @GetMapping("/rotation")
-    public ResponseEntity <List<PlanEntryDto>> getPlan(@RequestParam int week){
-        List<PlanEntryDto> entryTask=planService.getPlan(week);
+    public ResponseEntity <List<PlanEntryDto>> getPlan(@RequestParam int week,@RequestParam Long householdId){
+        List<PlanEntryDto> entryTask=planService.getPlan(week,householdId);
         return ResponseEntity.ok(entryTask);
     }
 }

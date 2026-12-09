@@ -9,7 +9,7 @@ import java.util.List;
 
 @Repository
 public interface AssignmentRepository extends JpaRepository<Assignment,Long>{
-    List<Assignment> findByWeek(int week);
+    List<Assignment> findByWeekAndHouseholdId(int week,Long householdId);
     long countByFlatmateAndDone(Flatmate flatmate, boolean done);
 
 }

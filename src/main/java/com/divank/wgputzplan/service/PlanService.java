@@ -25,12 +25,12 @@ public class PlanService {
         this.assignmentRepository=assignmentRepository;
     }
 
-    public List<PlanEntryDto> getPlan(int week){
-        List<Assignment> assignments=assignmentRepository.findByWeek(week);
+    public List<PlanEntryDto> getPlan(int week,Long householdId){
+        List<Assignment> assignments=assignmentRepository.findByWeekAndHouseholdId(week,householdId);
 
         if(assignments.isEmpty()){
-            List<Flatmate> flatmateList=flatmateRepository.findAll();
-            List<CleaningTask> taskList=cleaningTaskRepository.findAll();
+            List<Flatmate> flatmateList=flatmateRepository.findByHouseholdId(householdId);
+            List<CleaningTask> taskList=cleaningTaskRepository.findByHouseholdId(householdId);
 
             if(flatmateList.isEmpty()){
                 return new ArrayList<>();
@@ -47,6 +47,7 @@ public class PlanService {
                 assignment.setFlatmate(flatmate);
                 assignment.setWeek(week);
                 assignment.setDone(false);
+                assignment.setHousehold(flatmate.getHousehold());
 
                 Assignment saved=assignmentRepository.save(assignment);
                 assignments.add(saved);

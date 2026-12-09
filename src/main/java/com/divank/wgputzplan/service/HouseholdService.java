@@ -1,21 +1,28 @@
 package com.divank.wgputzplan.service;
 
+import com.divank.wgputzplan.dto.FlatmateResponseDto;
 import com.divank.wgputzplan.dto.HouseholdRequestDto;
 import com.divank.wgputzplan.dto.HouseholdResponseDto;
+import com.divank.wgputzplan.dto.JoinRequestDto;
+import com.divank.wgputzplan.entity.Flatmate;
 import com.divank.wgputzplan.entity.Household;
+import com.divank.wgputzplan.repository.FlatmateRepository;
 import com.divank.wgputzplan.repository.HouseholdRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 import java.util.Random;
 
 @Service
 public class HouseholdService {
 
     private final HouseholdRepository householdRepository;
+    private final FlatmateRepository flatmateRepository;
 
-    public HouseholdService(HouseholdRepository householdRepository){
+    public HouseholdService(HouseholdRepository householdRepository,FlatmateRepository flatmateRepository){
         this.householdRepository=householdRepository;
+        this.flatmateRepository=flatmateRepository;
     }
 
     private String generateInviteCode(){
@@ -45,5 +52,26 @@ public class HouseholdService {
         dto.setInviteCode(household.getInviteCode());
         dto.setCreatedAt(household.getCreatedAt());
         return dto;
+    }
+    public FlatmateResponseDto joinHousehold(JoinRequestDto joinRequest){
+        Optional<Household> optionalHousehold=householdRepository.findByInviteCode(joinRequest.getInviteCode());
+        if(optionalHousehold.isEmpty()){
+            return null;
+        }
+        Household household = optionalHousehold.get();
+
+        Flatmate flatmate=new Flatmate();
+        flatmate.setName(joinRequest.getName());
+        flatmate.setCreatedAt(LocalDateTime.now());
+        flatmate.setHousehold(household);
+
+        Flatmate saved=flatmateRepository.save(flatmate);
+
+        FlatmateResponseDto responseDto=new FlatmateResponseDto();
+        responseDto.setName(saved.getName());
+        responseDto.setId(saved.getId());
+        responseDto.setCreatedAt(saved.getCreatedAt());
+
+        return responseDto;
     }
 }

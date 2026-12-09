@@ -10,6 +10,10 @@ public class Assignment {
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne
+    @JoinColumn(name="household_id")
+    private Household household;
+
 
     @ManyToOne
     @JoinColumn(name="task_id")
@@ -69,5 +73,13 @@ public class Assignment {
 
     public void setDoneAt(LocalDateTime doneAt) {
         this.doneAt = doneAt;
+    }
+
+    public Household getHousehold() {
+        return household;
+    }
+
+    public void setHousehold(Household household) {
+        this.household = household;
     }
 }

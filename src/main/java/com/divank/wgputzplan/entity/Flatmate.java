@@ -1,9 +1,6 @@
 package com.divank.wgputzplan.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
@@ -15,6 +12,10 @@ public class Flatmate {
     private Long id;
     private String name;
     private LocalDateTime createdAt;
+
+    @ManyToOne
+    @JoinColumn(name="household_id")
+    private Household household;
 
     public Long getId() {
         return id;
@@ -38,5 +39,13 @@ public class Flatmate {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public Household getHousehold() {
+        return household;
+    }
+
+    public void setHousehold(Household household) {
+        this.household = household;
     }
 }
