@@ -45,6 +45,12 @@ public class HouseholdService {
        Household saved= householdRepository.save(household);
        return mapToDto(saved);
     }
+    public HouseholdResponseDto getHousehold(Long id){
+        Household household=householdRepository.findById(id)
+                .orElseThrow(()->new ResourceNotFoundException(("Household with id " + id + " not found")));
+        return mapToDto(household);
+        
+    }
     public HouseholdResponseDto mapToDto(Household household){
         HouseholdResponseDto dto=new HouseholdResponseDto();
         dto.setName(household.getName());

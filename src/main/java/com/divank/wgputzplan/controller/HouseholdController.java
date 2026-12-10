@@ -8,10 +8,7 @@ import com.divank.wgputzplan.service.HouseholdService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("api/households")
@@ -32,5 +29,10 @@ public class HouseholdController {
     public ResponseEntity<FlatmateResponseDto> joinHousehold(@Valid @RequestBody JoinRequestDto joinRequest){
         FlatmateResponseDto responseDto=householdService.joinHousehold(joinRequest);
         return ResponseEntity.ok(responseDto);
+    }
+    @GetMapping("/{id}")
+    public ResponseEntity <HouseholdResponseDto> getHousehold(@PathVariable Long id){
+        HouseholdResponseDto household= householdService.getHousehold(id);
+        return ResponseEntity.ok(household);
     }
 }
