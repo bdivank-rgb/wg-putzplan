@@ -82,6 +82,7 @@ public class PlanService {
             entry.setTaskName(assignment.getTask().getName());
             entry.setFlatmateName(assignment.getFlatmate().getName());
             entry.setDone(assignment.isDone());
+            entry.setFlatmateId(assignment.getFlatmate().getId());
             result.add(entry);
         }
         return result;

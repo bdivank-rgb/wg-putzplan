@@ -6,6 +6,7 @@ public class PlanEntryDto {
     private String flatmateName;
     private Long assignmentId;
     private boolean done;
+    private Long flatmateId;
 
     public String getTaskName() {
         return taskName;
@@ -37,5 +38,13 @@ public class PlanEntryDto {
 
     public void setDone(boolean done) {
         this.done = done;
+    }
+
+    public Long getFlatmateId() {
+        return flatmateId;
+    }
+
+    public void setFlatmateId(Long flatmateId) {
+        this.flatmateId = flatmateId;
     }
 }
