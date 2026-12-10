@@ -3,6 +3,7 @@ package com.divank.wgputzplan.controller;
 import com.divank.wgputzplan.dto.FlatmateRequestDto;
 import com.divank.wgputzplan.dto.FlatmateResponseDto;
 import com.divank.wgputzplan.service.FlatmateService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,42 +19,33 @@ public class FlatmateController {
         this.flatmateService=flatmateService;
     }
 
-    @PostMapping("/add")
-    public ResponseEntity<FlatmateResponseDto> addFlatmate(@RequestBody FlatmateRequestDto flatmateRequestDto){
+    @PostMapping
+    public ResponseEntity<FlatmateResponseDto> addFlatmate(@Valid @RequestBody FlatmateRequestDto flatmateRequestDto){
         FlatmateResponseDto addedFlatmate=flatmateService.addFlatmate(flatmateRequestDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(addedFlatmate);
     }
 
-    @GetMapping("/getAll")
+    @GetMapping
     public ResponseEntity<List<FlatmateResponseDto>> getAllFlatmates(@RequestParam Long householdId){
        List <FlatmateResponseDto> flatmateList=flatmateService.getAllFlatmates(householdId);
        return ResponseEntity.ok(flatmateList);
     }
 
-    @GetMapping("/get/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity <FlatmateResponseDto> getFlatmate(@PathVariable Long id){
         FlatmateResponseDto flatmateResp=flatmateService.getFlatmate(id);
-        if(flatmateResp==null){
-            return ResponseEntity.notFound().build();
-        }
         return ResponseEntity.ok(flatmateResp);
 
     }
-    @PutMapping("/rename/{id}")
-    public ResponseEntity <FlatmateResponseDto> renameFlatmate(@PathVariable Long id,@RequestBody FlatmateRequestDto requestDto){
+    @PutMapping("/{id}")
+    public ResponseEntity <FlatmateResponseDto> renameFlatmate(@PathVariable Long id,@Valid @RequestBody FlatmateRequestDto requestDto){
         FlatmateResponseDto flatmateResp=flatmateService.renameFlatmate(id,requestDto);
-        if(flatmateResp==null){
-            return ResponseEntity.notFound().build();
-        }
         return ResponseEntity.ok(flatmateResp);
     }
-    @DeleteMapping("/delete/{id}")
-    public ResponseEntity <String> deleteFlatmate(@PathVariable Long id){
-        boolean deleted=flatmateService.deleteFlatmate(id);
-        if(!deleted){
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok("Record Deleted");
+    @DeleteMapping("/{id}")
+    public ResponseEntity <Void> deleteFlatmate(@PathVariable Long id){
+         flatmateService.deleteFlatmate(id);
+        return ResponseEntity.noContent().build();
 
     }
 

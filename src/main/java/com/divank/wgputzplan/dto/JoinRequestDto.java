@@ -1,8 +1,12 @@
 package com.divank.wgputzplan.dto;
 
+import jakarta.validation.constraints.NotBlank;
+
 public class JoinRequestDto {
 
+    @NotBlank(message = "Name must not be blank")
     private String name;
+    @NotBlank(message = "Invite code must not be blank")
     private String inviteCode;
 
     public String getName() {

@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/assignment")
+@RequestMapping("/api/assignments")
 public class AssignmentController {
 
     private final AssignmentService assignmentService;
@@ -18,11 +18,8 @@ public class AssignmentController {
     }
 
     @PutMapping("/{id}/done")
-    public ResponseEntity<String> markDone(@PathVariable Long id){
-        boolean assigCom=assignmentService.markDone(id);
-        if(!assigCom){
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok("Marked As Done");
+    public ResponseEntity<Void> markDone(@PathVariable Long id){
+       assignmentService.markDone(id);
+        return ResponseEntity.noContent().build();
     }
 }

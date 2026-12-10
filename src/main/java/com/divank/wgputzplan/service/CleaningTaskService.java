@@ -4,13 +4,13 @@ import com.divank.wgputzplan.dto.CleaningTaskRequestDto;
 import com.divank.wgputzplan.dto.CleaningTaskResponseDto;
 import com.divank.wgputzplan.entity.CleaningTask;
 import com.divank.wgputzplan.entity.Household;
+import com.divank.wgputzplan.exception.ResourceNotFoundException;
 import com.divank.wgputzplan.repository.CleaningTaskRepository;
 import com.divank.wgputzplan.repository.HouseholdRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class CleaningTaskService {
@@ -25,11 +25,10 @@ public class CleaningTaskService {
     public CleaningTaskResponseDto addTask(CleaningTaskRequestDto taskRequest){
         CleaningTask cleaningTask=mapToEntity(taskRequest);
         cleaningTask.setCreatedAt(LocalDateTime.now());
-        Optional<Household> optionalHousehold=householdRepository.findById(taskRequest.getHouseholdId());
-        if(optionalHousehold.isEmpty()){
-            return null;
-        }
-        cleaningTask.setHousehold(optionalHousehold.get());
+        Household household=householdRepository.findById(taskRequest.getHouseholdId())
+                .orElseThrow(()-> new ResourceNotFoundException("Household with id " + taskRequest.getHouseholdId() + " not found"));
+
+        cleaningTask.setHousehold(household);
 
         CleaningTask taskResp=cleaningTaskRepository.save(cleaningTask);
 
@@ -42,31 +41,21 @@ public class CleaningTaskService {
     }
 
     public CleaningTaskResponseDto getTask(Long id){
-        Optional<CleaningTask> taskResp=cleaningTaskRepository.findById(id);
-
-        if(taskResp.isPresent()){
-            return mapToDto(taskResp.get());
-
-        }
-        return null;
+        CleaningTask taskResp=cleaningTaskRepository.findById(id)
+                .orElseThrow(()-> new ResourceNotFoundException("Task with id " + id + " not found"));
+                return mapToDto(taskResp);
     }
     public CleaningTaskResponseDto renameTask(Long id,CleaningTaskRequestDto taskRequest){
-        Optional<CleaningTask> taskResp=cleaningTaskRepository.findById(id);
-        if(taskResp.isPresent()){
-            CleaningTask cleaningTask=taskResp.get();
-            cleaningTask.setName(taskRequest.getName());
-            CleaningTask updated=cleaningTaskRepository.save(cleaningTask);
-            return mapToDto(updated);
-        }
-        return null;
+        CleaningTask taskResp=cleaningTaskRepository.findById(id)
+                .orElseThrow(()-> new ResourceNotFoundException("Task with id" + id +  "not found"));
+        taskResp.setName(taskRequest.getName());
+        CleaningTask updated=cleaningTaskRepository.save(taskResp);
+        return mapToDto(updated);
     }
-    public Boolean deleteTask(Long id){
-       Boolean isDeleted= cleaningTaskRepository.existsById(id);
-        if(!isDeleted){
-           return false;
-        }
-        cleaningTaskRepository.deleteById(id);
-        return true;
+    public void deleteTask(Long id){
+       CleaningTask task= cleaningTaskRepository.findById(id)
+               .orElseThrow(()-> new ResourceNotFoundException("Task with id " + id + " not found"));
+        cleaningTaskRepository.delete(task);
     }
 
     public CleaningTask mapToEntity(CleaningTaskRequestDto taskRequest){

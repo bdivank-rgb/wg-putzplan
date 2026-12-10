@@ -6,12 +6,12 @@ import com.divank.wgputzplan.dto.HouseholdResponseDto;
 import com.divank.wgputzplan.dto.JoinRequestDto;
 import com.divank.wgputzplan.entity.Flatmate;
 import com.divank.wgputzplan.entity.Household;
+import com.divank.wgputzplan.exception.ResourceNotFoundException;
 import com.divank.wgputzplan.repository.FlatmateRepository;
 import com.divank.wgputzplan.repository.HouseholdRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.Optional;
 import java.util.Random;
 
 @Service
@@ -54,11 +54,8 @@ public class HouseholdService {
         return dto;
     }
     public FlatmateResponseDto joinHousehold(JoinRequestDto joinRequest){
-        Optional<Household> optionalHousehold=householdRepository.findByInviteCode(joinRequest.getInviteCode());
-        if(optionalHousehold.isEmpty()){
-            return null;
-        }
-        Household household = optionalHousehold.get();
+        Household household=householdRepository.findByInviteCode(joinRequest.getInviteCode())
+                .orElseThrow(()-> new ResourceNotFoundException("Household with invite code " + joinRequest.getInviteCode() + " not found"));
 
         Flatmate flatmate=new Flatmate();
         flatmate.setName(joinRequest.getName());

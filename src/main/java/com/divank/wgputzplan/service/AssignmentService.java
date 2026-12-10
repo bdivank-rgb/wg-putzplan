@@ -1,9 +1,9 @@
 package com.divank.wgputzplan.service;
 
+import com.divank.wgputzplan.entity.Assignment;
+import com.divank.wgputzplan.exception.ResourceNotFoundException;
 import com.divank.wgputzplan.repository.AssignmentRepository;
 import org.springframework.stereotype.Service;
-import com.divank.wgputzplan.entity.Assignment;
-import java.util.Optional;
 
 import java.time.LocalDateTime;
 
@@ -16,16 +16,13 @@ public class AssignmentService {
         this.assignmentRepository=assignmentRepository;
     }
 
-    public boolean markDone(Long id){
-        Optional<Assignment> doneAssig=assignmentRepository.findById(id);
-        if(doneAssig.isEmpty()){
-            return false;
-        }
-        Assignment assignment=doneAssig.get();
+    public void markDone(Long id){
+        Assignment assignment=assignmentRepository.findById(id)
+                .orElseThrow(()-> new ResourceNotFoundException("Assignment with id " + id + " not found"));
         assignment.setDone(true);
         assignment.setDoneAt(LocalDateTime.now());
 
         assignmentRepository.save(assignment);
-        return true;
+
     }
 }

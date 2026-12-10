@@ -3,12 +3,12 @@ package com.divank.wgputzplan.service;
 import com.divank.wgputzplan.dto.FlatmateRequestDto;
 import com.divank.wgputzplan.dto.FlatmateResponseDto;
 import com.divank.wgputzplan.entity.Flatmate;
+import com.divank.wgputzplan.exception.ResourceNotFoundException;
 import com.divank.wgputzplan.repository.FlatmateRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class FlatmateService {
@@ -34,31 +34,27 @@ public class FlatmateService {
        return flatmateList.stream().map(this::mapToDto).toList();
    }
    public FlatmateResponseDto getFlatmate( Long id){
-       Optional<Flatmate> flatmateResp=flatmateRepository.findById(id);
+       Flatmate flatmateResp=flatmateRepository.findById(id)
+               .orElseThrow(()->new ResourceNotFoundException("Flatmate with id " + id + " not found"));
 
-       if(flatmateResp.isPresent()){
-           return mapToDto(flatmateResp.get());
-       }
-       return null;
+       return mapToDto(flatmateResp);
    }
    public FlatmateResponseDto renameFlatmate(Long id,FlatmateRequestDto requestDto){
-       Optional<Flatmate> flatmateRe=flatmateRepository.findById(id);
-       if(flatmateRe.isPresent()){
-           Flatmate flatmate=flatmateRe.get();
-           flatmate.setName(requestDto.getName());
-           Flatmate updated=flatmateRepository.save(flatmate);
-           return mapToDto(updated);
-       }
-       return null;
-   }
-   public Boolean deleteFlatmate(Long id){
-      Boolean isFlatmate= flatmateRepository.existsById(id);
+       Flatmate flatmateRe=flatmateRepository.findById(id)
+               .orElseThrow(()-> new ResourceNotFoundException("Flatmate with id " + id + " not found"));
 
-      if(!isFlatmate){
-          return false;
-      }
-      flatmateRepository.deleteById(id);
-      return true;
+           flatmateRe.setName(requestDto.getName());
+           Flatmate updated=flatmateRepository.save(flatmateRe);
+           return mapToDto(updated);
+
+
+   }
+   public void deleteFlatmate(Long id){
+      Flatmate flatmate= flatmateRepository.findById(id)
+              .orElseThrow(()-> new ResourceNotFoundException("Flatmate with id " + id + " not found"));
+
+      flatmateRepository.delete(flatmate);
+
 
 
    }

@@ -2,6 +2,7 @@ package com.divank.wgputzplan.entity;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -23,7 +24,9 @@ public class Assignment {
     @JoinColumn(name="flatmate_id")
     private Flatmate flatmate;
 
-    private int week;
+    private LocalDate weekStart;
+
+
     private boolean done;
     private LocalDateTime doneAt;
 
@@ -51,14 +54,6 @@ public class Assignment {
         this.flatmate = flatmate;
     }
 
-    public int getWeek() {
-        return week;
-    }
-
-    public void setWeek(int week) {
-        this.week = week;
-    }
-
     public boolean isDone() {
         return done;
     }
@@ -81,5 +76,13 @@ public class Assignment {
 
     public void setHousehold(Household household) {
         this.household = household;
+    }
+
+    public LocalDate getWeekStart() {
+        return weekStart;
+    }
+
+    public void setWeekStart(LocalDate weekStart) {
+        this.weekStart = weekStart;
     }
 }
