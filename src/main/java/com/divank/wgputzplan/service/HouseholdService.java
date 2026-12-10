@@ -74,6 +74,7 @@ public class HouseholdService {
         responseDto.setName(saved.getName());
         responseDto.setId(saved.getId());
         responseDto.setCreatedAt(saved.getCreatedAt());
+        responseDto.setHouseholdId(household.getId());
 
         return responseDto;
     }
