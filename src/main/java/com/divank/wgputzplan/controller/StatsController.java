@@ -5,6 +5,7 @@ import com.divank.wgputzplan.service.StatService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -20,8 +21,8 @@ public class StatsController {
     }
 
     @GetMapping
-    public ResponseEntity<List<StatsDto>> getStats(){
-        List<StatsDto> stats=statService.getStats();
+    public ResponseEntity<List<StatsDto>> getStats(@RequestParam Long householdId){
+        List<StatsDto> stats=statService.getStats(householdId);
         return ResponseEntity.ok(stats);
     }
 }

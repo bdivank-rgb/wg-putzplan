@@ -29,8 +29,8 @@ public class FlatmateService {
 
 
    }
-   public List<FlatmateResponseDto> getAllFlatmates(){
-       List<Flatmate> flatmateList=flatmateRepository.findAll();
+   public List<FlatmateResponseDto> getAllFlatmates(Long householdId){
+       List<Flatmate> flatmateList=flatmateRepository.findByHouseholdId(householdId);
        return flatmateList.stream().map(this::mapToDto).toList();
    }
    public FlatmateResponseDto getFlatmate( Long id){

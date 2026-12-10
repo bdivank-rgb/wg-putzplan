@@ -25,8 +25,8 @@ public class FlatmateController {
     }
 
     @GetMapping("/getAll")
-    public ResponseEntity<List<FlatmateResponseDto>> getAllFlatmates(){
-       List <FlatmateResponseDto> flatmateList=flatmateService.getAllFlatmates();
+    public ResponseEntity<List<FlatmateResponseDto>> getAllFlatmates(@RequestParam Long householdId){
+       List <FlatmateResponseDto> flatmateList=flatmateService.getAllFlatmates(householdId);
        return ResponseEntity.ok(flatmateList);
     }
 

@@ -20,8 +20,8 @@ public class StatService {
         this.assignmentRepository=assignmentRepository;
     }
 
-    public List<StatsDto> getStats(){
-        List<Flatmate> flatmateList=flatmateRepository.findAll();
+    public List<StatsDto> getStats(Long householdId){
+        List<Flatmate> flatmateList=flatmateRepository.findByHouseholdId(householdId);
         List<StatsDto> resultList=new ArrayList<>();
 
         for(Flatmate flatmate:flatmateList){

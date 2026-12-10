@@ -3,7 +3,9 @@ package com.divank.wgputzplan.service;
 import com.divank.wgputzplan.dto.CleaningTaskRequestDto;
 import com.divank.wgputzplan.dto.CleaningTaskResponseDto;
 import com.divank.wgputzplan.entity.CleaningTask;
+import com.divank.wgputzplan.entity.Household;
 import com.divank.wgputzplan.repository.CleaningTaskRepository;
+import com.divank.wgputzplan.repository.HouseholdRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -13,22 +15,29 @@ import java.util.Optional;
 @Service
 public class CleaningTaskService {
     private final CleaningTaskRepository cleaningTaskRepository;
+    private final HouseholdRepository householdRepository;
 
-    public CleaningTaskService(CleaningTaskRepository cleaningTaskRepository){
+    public CleaningTaskService(CleaningTaskRepository cleaningTaskRepository,HouseholdRepository householdRepository){
         this.cleaningTaskRepository=cleaningTaskRepository;
+        this.householdRepository=householdRepository;
     }
 
     public CleaningTaskResponseDto addTask(CleaningTaskRequestDto taskRequest){
         CleaningTask cleaningTask=mapToEntity(taskRequest);
         cleaningTask.setCreatedAt(LocalDateTime.now());
+        Optional<Household> optionalHousehold=householdRepository.findById(taskRequest.getHouseholdId());
+        if(optionalHousehold.isEmpty()){
+            return null;
+        }
+        cleaningTask.setHousehold(optionalHousehold.get());
 
         CleaningTask taskResp=cleaningTaskRepository.save(cleaningTask);
 
         return mapToDto(taskResp);
     }
 
-    public List<CleaningTaskResponseDto> getAllTask(){
-        List<CleaningTask> cleaningList=cleaningTaskRepository.findAll();
+    public List<CleaningTaskResponseDto> getAllTask(Long householdId){
+        List<CleaningTask> cleaningList=cleaningTaskRepository.findByHouseholdId(householdId);
         return cleaningList.stream().map(this::mapToDto).toList();
     }
 

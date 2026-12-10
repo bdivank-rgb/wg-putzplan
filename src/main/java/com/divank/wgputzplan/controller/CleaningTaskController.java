@@ -23,12 +23,15 @@ public class CleaningTaskController {
     @PostMapping("/addTask")
     public ResponseEntity<CleaningTaskResponseDto> addTask(@RequestBody CleaningTaskRequestDto cleaningTaskRequestDto){
         CleaningTaskResponseDto addedTask=cleaningTaskService.addTask(cleaningTaskRequestDto);
+        if(addedTask==null){
+            return ResponseEntity.notFound().build();
+        }
         return ResponseEntity.status(HttpStatus.CREATED).body(addedTask);
     }
 
     @GetMapping("/getAllTask")
-    public ResponseEntity<List<CleaningTaskResponseDto>> getAllTasks(){
-       List<CleaningTaskResponseDto> taskList=cleaningTaskService.getAllTask();
+    public ResponseEntity<List<CleaningTaskResponseDto>> getAllTasks(@RequestParam Long householdId){
+       List<CleaningTaskResponseDto> taskList=cleaningTaskService.getAllTask(householdId);
        return ResponseEntity.ok(taskList);
     }
 
