@@ -4,6 +4,7 @@ import com.divank.wgputzplan.dto.FlatmateRequestDto;
 import com.divank.wgputzplan.dto.FlatmateResponseDto;
 import com.divank.wgputzplan.entity.Flatmate;
 import com.divank.wgputzplan.exception.ResourceNotFoundException;
+import com.divank.wgputzplan.repository.AssignmentRepository;
 import com.divank.wgputzplan.repository.FlatmateRepository;
 import org.springframework.stereotype.Service;
 
@@ -13,9 +14,11 @@ import java.util.List;
 @Service
 public class FlatmateService {
    private final FlatmateRepository flatmateRepository;
+   private final AssignmentRepository assignmentRepository;
 
-   public FlatmateService(FlatmateRepository flatmateRepository){
+   public FlatmateService(FlatmateRepository flatmateRepository,AssignmentRepository assignmentRepository){
        this.flatmateRepository=flatmateRepository;
+       this.assignmentRepository=assignmentRepository;
    }
 
    public FlatmateResponseDto addFlatmate(FlatmateRequestDto requestDto){
@@ -52,6 +55,7 @@ public class FlatmateService {
    public void deleteFlatmate(Long id){
       Flatmate flatmate= flatmateRepository.findById(id)
               .orElseThrow(()-> new ResourceNotFoundException("Flatmate with id " + id + " not found"));
+       assignmentRepository.deleteByFlatmate(flatmate);
 
       flatmateRepository.delete(flatmate);
 

@@ -5,9 +5,11 @@ import com.divank.wgputzplan.dto.CleaningTaskResponseDto;
 import com.divank.wgputzplan.entity.CleaningTask;
 import com.divank.wgputzplan.entity.Household;
 import com.divank.wgputzplan.exception.ResourceNotFoundException;
+import com.divank.wgputzplan.repository.AssignmentRepository;
 import com.divank.wgputzplan.repository.CleaningTaskRepository;
 import com.divank.wgputzplan.repository.HouseholdRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -16,10 +18,12 @@ import java.util.List;
 public class CleaningTaskService {
     private final CleaningTaskRepository cleaningTaskRepository;
     private final HouseholdRepository householdRepository;
+    private final AssignmentRepository assignmentRepository;
 
-    public CleaningTaskService(CleaningTaskRepository cleaningTaskRepository,HouseholdRepository householdRepository){
+    public CleaningTaskService(CleaningTaskRepository cleaningTaskRepository,HouseholdRepository householdRepository,AssignmentRepository assignmentRepository){
         this.cleaningTaskRepository=cleaningTaskRepository;
         this.householdRepository=householdRepository;
+        this.assignmentRepository=assignmentRepository;
     }
 
     public CleaningTaskResponseDto addTask(CleaningTaskRequestDto taskRequest){
@@ -52,9 +56,11 @@ public class CleaningTaskService {
         CleaningTask updated=cleaningTaskRepository.save(taskResp);
         return mapToDto(updated);
     }
+    @Transactional
     public void deleteTask(Long id){
        CleaningTask task= cleaningTaskRepository.findById(id)
                .orElseThrow(()-> new ResourceNotFoundException("Task with id " + id + " not found"));
+        assignmentRepository.deleteByTask(task);
         cleaningTaskRepository.delete(task);
     }
 
