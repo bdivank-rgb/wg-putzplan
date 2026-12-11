@@ -15,5 +15,7 @@ public interface AssignmentRepository extends JpaRepository<Assignment,Long>{
     long countByFlatmateAndDone(Flatmate flatmate, boolean done);
     void deleteByTask(CleaningTask task);
     void deleteByFlatmate(Flatmate flatmate);
+    boolean existsByHouseholdIdAndWeekStartAndDoneTrue(Long householdId, LocalDate weekStart);
+    void deleteByHouseholdIdAndWeekStart(Long householdId, LocalDate weekStart);
 
 }

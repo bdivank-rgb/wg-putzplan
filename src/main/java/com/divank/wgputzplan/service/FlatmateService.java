@@ -15,10 +15,12 @@ import java.util.List;
 public class FlatmateService {
    private final FlatmateRepository flatmateRepository;
    private final AssignmentRepository assignmentRepository;
+    private final PlanService planService;
 
-   public FlatmateService(FlatmateRepository flatmateRepository,AssignmentRepository assignmentRepository){
+   public FlatmateService(FlatmateRepository flatmateRepository,AssignmentRepository assignmentRepository,PlanService planService){
        this.flatmateRepository=flatmateRepository;
        this.assignmentRepository=assignmentRepository;
+       this.planService=planService;
    }
 
    public FlatmateResponseDto addFlatmate(FlatmateRequestDto requestDto){
@@ -55,7 +57,9 @@ public class FlatmateService {
    public void deleteFlatmate(Long id){
       Flatmate flatmate= flatmateRepository.findById(id)
               .orElseThrow(()-> new ResourceNotFoundException("Flatmate with id " + id + " not found"));
+       Long householdId = flatmate.getHousehold().getId();
        assignmentRepository.deleteByFlatmate(flatmate);
+       planService.resetCurrentWeekIfNothingDone(householdId);
 
       flatmateRepository.delete(flatmate);
 

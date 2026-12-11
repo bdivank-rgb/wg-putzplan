@@ -19,10 +19,12 @@ public class HouseholdService {
 
     private final HouseholdRepository householdRepository;
     private final FlatmateRepository flatmateRepository;
+    private final PlanService planService;
 
-    public HouseholdService(HouseholdRepository householdRepository,FlatmateRepository flatmateRepository){
+    public HouseholdService(HouseholdRepository householdRepository,FlatmateRepository flatmateRepository,PlanService planService){
         this.householdRepository=householdRepository;
         this.flatmateRepository=flatmateRepository;
+        this.planService=planService;
     }
 
     private String generateInviteCode(){
@@ -69,6 +71,7 @@ public class HouseholdService {
         flatmate.setHousehold(household);
 
         Flatmate saved=flatmateRepository.save(flatmate);
+        planService.resetCurrentWeekIfNothingDone(household.getId());
 
         FlatmateResponseDto responseDto=new FlatmateResponseDto();
         responseDto.setName(saved.getName());

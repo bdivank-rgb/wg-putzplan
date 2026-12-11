@@ -19,11 +19,13 @@ public class CleaningTaskService {
     private final CleaningTaskRepository cleaningTaskRepository;
     private final HouseholdRepository householdRepository;
     private final AssignmentRepository assignmentRepository;
+    private final PlanService planService;
 
-    public CleaningTaskService(CleaningTaskRepository cleaningTaskRepository,HouseholdRepository householdRepository,AssignmentRepository assignmentRepository){
+    public CleaningTaskService(CleaningTaskRepository cleaningTaskRepository,HouseholdRepository householdRepository,AssignmentRepository assignmentRepository,PlanService planService){
         this.cleaningTaskRepository=cleaningTaskRepository;
         this.householdRepository=householdRepository;
         this.assignmentRepository=assignmentRepository;
+        this.planService=planService;
     }
 
     public CleaningTaskResponseDto addTask(CleaningTaskRequestDto taskRequest){
@@ -35,6 +37,7 @@ public class CleaningTaskService {
         cleaningTask.setHousehold(household);
 
         CleaningTask taskResp=cleaningTaskRepository.save(cleaningTask);
+        planService.resetCurrentWeekIfNothingDone(household.getId());
 
         return mapToDto(taskResp);
     }
@@ -60,8 +63,10 @@ public class CleaningTaskService {
     public void deleteTask(Long id){
        CleaningTask task= cleaningTaskRepository.findById(id)
                .orElseThrow(()-> new ResourceNotFoundException("Task with id " + id + " not found"));
+        Long householdId = task.getHousehold().getId();
         assignmentRepository.deleteByTask(task);
         cleaningTaskRepository.delete(task);
+        planService.resetCurrentWeekIfNothingDone(householdId);
     }
 
     public CleaningTask mapToEntity(CleaningTaskRequestDto taskRequest){

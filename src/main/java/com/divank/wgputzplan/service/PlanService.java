@@ -8,6 +8,7 @@ import com.divank.wgputzplan.repository.AssignmentRepository;
 import com.divank.wgputzplan.repository.CleaningTaskRepository;
 import com.divank.wgputzplan.repository.FlatmateRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -103,6 +104,13 @@ public class PlanService {
 
     private int weekIndex(LocalDate weekStart) {
         return (int) ChronoUnit.WEEKS.between(ROTATION_START, weekStart);
+    }
+    @Transactional
+    public void resetCurrentWeekIfNothingDone(Long householdId) {
+        LocalDate weekStart = toWeekStart(LocalDate.now());
+        if (!assignmentRepository.existsByHouseholdIdAndWeekStartAndDoneTrue(householdId, weekStart)) {
+            assignmentRepository.deleteByHouseholdIdAndWeekStart(householdId, weekStart);
+        }
     }
 
 
