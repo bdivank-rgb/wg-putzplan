@@ -7,8 +7,8 @@ import com.divank.wgputzplan.exception.ResourceNotFoundException;
 import com.divank.wgputzplan.repository.AssignmentRepository;
 import com.divank.wgputzplan.repository.FlatmateRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -23,17 +23,6 @@ public class FlatmateService {
        this.planService=planService;
    }
 
-   public FlatmateResponseDto addFlatmate(FlatmateRequestDto requestDto){
-       Flatmate flatmate=mapToEntity(requestDto);
-
-       flatmate.setCreatedAt(LocalDateTime.now());
-
-       Flatmate flatmateResp=flatmateRepository.save(flatmate);
-
-       return mapToDto(flatmateResp);
-
-
-   }
    public List<FlatmateResponseDto> getAllFlatmates(Long householdId){
        List<Flatmate> flatmateList=flatmateRepository.findByHouseholdId(householdId);
        return flatmateList.stream().map(this::mapToDto).toList();
@@ -54,6 +43,7 @@ public class FlatmateService {
 
 
    }
+   @Transactional
    public void deleteFlatmate(Long id){
       Flatmate flatmate= flatmateRepository.findById(id)
               .orElseThrow(()-> new ResourceNotFoundException("Flatmate with id " + id + " not found"));
@@ -66,14 +56,7 @@ public class FlatmateService {
 
 
    }
-   private Flatmate mapToEntity(FlatmateRequestDto requestDto){
-       Flatmate flatmate=new Flatmate();
 
-       flatmate.setName(requestDto.getName());
-
-       return flatmate;
-
-   }
    private FlatmateResponseDto mapToDto(Flatmate flatmate){
        FlatmateResponseDto responseDto=new FlatmateResponseDto();
 

@@ -4,7 +4,6 @@ import com.divank.wgputzplan.dto.FlatmateRequestDto;
 import com.divank.wgputzplan.dto.FlatmateResponseDto;
 import com.divank.wgputzplan.service.FlatmateService;
 import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,12 +16,6 @@ public class FlatmateController {
 
     public FlatmateController(FlatmateService flatmateService){
         this.flatmateService=flatmateService;
-    }
-
-    @PostMapping
-    public ResponseEntity<FlatmateResponseDto> addFlatmate(@Valid @RequestBody FlatmateRequestDto flatmateRequestDto){
-        FlatmateResponseDto addedFlatmate=flatmateService.addFlatmate(flatmateRequestDto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(addedFlatmate);
     }
 
     @GetMapping
