@@ -1,9 +1,13 @@
 package com.divank.wgputzplan.controller;
 
+import com.divank.wgputzplan.dto.EditWeekRequestDto;
 import com.divank.wgputzplan.dto.PlanEntryDto;
 import com.divank.wgputzplan.service.PlanService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -30,5 +34,9 @@ public class PlanController {
     @GetMapping("/preview")
     public ResponseEntity <Map<LocalDate,List<PlanEntryDto>>> previewPlan(@RequestParam Long householdId){
         return ResponseEntity.ok(planService.previewPlan(householdId));
+    }
+    @PutMapping("/week")
+    public ResponseEntity<List<PlanEntryDto>> editWeek(@Valid @RequestBody EditWeekRequestDto request){
+        return ResponseEntity.ok(planService.editWeek(request));
     }
 }
