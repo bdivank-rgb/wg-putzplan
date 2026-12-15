@@ -6,6 +6,11 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
+// One chore can only be planned once per week in a WG.
+// The database refuses a second row, even if two requests arrive at the same moment.
+@Table(uniqueConstraints = @UniqueConstraint(
+        name = "uk_assignment_household_week_task",
+        columnNames = {"household_id", "week_start", "task_id"}))
 public class Assignment {
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)

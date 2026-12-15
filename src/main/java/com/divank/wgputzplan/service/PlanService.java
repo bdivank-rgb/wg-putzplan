@@ -37,7 +37,9 @@ public class PlanService {
         this.assignmentRepository=assignmentRepository;
     }
 
-    public List<PlanEntryDto> getPlan(LocalDate date, Long householdId,boolean save){
+    // synchronized: only one request at a time may check "is there a plan?" and create it.
+    // Without it, two people opening the app at the same moment both created this week's plan (duplicates).
+    public synchronized List<PlanEntryDto> getPlan(LocalDate date, Long householdId,boolean save){
             if (date == null) {
                 date = LocalDate.now();
             }
