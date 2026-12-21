@@ -6,6 +6,12 @@ ticks them off, and the plan rotates automatically every Monday.
 🔗 **Live app:** https://wg-putzplan-frontend.vercel.app
 🖥️ **Frontend repo:** https://github.com/bdivank-rgb/wg-putzplan-frontend
 
+## Screenshots
+
+| This week | Rotation |
+|---|---|
+| ![This week](docs/this-week.png) | ![Rotation](docs/rotation.png) |
+
 ## Features
 - Create a WG and invite flatmates with an invite link / code
 - Add chores, see "This week", a 4-week rotation preview and stats
