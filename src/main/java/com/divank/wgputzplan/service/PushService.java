@@ -6,6 +6,7 @@ import com.divank.wgputzplan.entity.PushSubscription;
 import com.divank.wgputzplan.exception.ResourceNotFoundException;
 import com.divank.wgputzplan.repository.FlatmateRepository;
 import com.divank.wgputzplan.repository.PushSubscriptionRepository;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -16,10 +17,22 @@ public class PushService {
 
     private final PushSubscriptionRepository pushSubscriptionRepository;
     private final FlatmateRepository flatmateRepository;
+    private final nl.martijndwars.webpush.PushService webPushSender;
 
-    public PushService(PushSubscriptionRepository pushSubscriptionRepository,FlatmateRepository flatmateRepository){
+    public PushService(PushSubscriptionRepository pushSubscriptionRepository,FlatmateRepository flatmateRepository,
+                       @Value("${app.push.public-key}")
+                       String publicKey,@Value("${app.push.private-key}")
+                       String privateKey,@Value("${app.push.subject}") String subject){
         this.pushSubscriptionRepository=pushSubscriptionRepository;
         this.flatmateRepository=flatmateRepository;
+
+        java.security.Security.addProvider(new org.bouncycastle.jce.provider.BouncyCastleProvider());
+
+        try {
+            this.webPushSender = new nl.martijndwars.webpush.PushService(publicKey, privateKey, subject);
+        } catch (java.security.GeneralSecurityException e) {
+            throw new IllegalStateException("Invalid VAPID keys", e);
+        }
     }
 
     public void subscribe(PushSubscriptionRequestDto pushSubscriptionRequestDto){
