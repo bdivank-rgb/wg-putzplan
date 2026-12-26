@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -56,6 +57,21 @@ public class PushService {
         subscription.setAuth(pushSubscriptionRequestDto.getKeys().getAuth());
 
         pushSubscriptionRepository.save(subscription);
+
+    }
+    public void sendToFlatmate(Long flatmateId,String message){
+        List<PushSubscription> subscriptions=pushSubscriptionRepository.findByFlatmateId(flatmateId);
+
+        for(PushSubscription subs:subscriptions){
+            try{
+                nl.martijndwars.webpush.Notification notification=new nl.martijndwars.webpush.Notification(subs.getEndpoint(), subs.getP256dh(),subs.getAuth(),message);
+                webPushSender.send(notification);
+            }
+            catch(Exception e){
+                System.err.println("Push failed for " + subs.getEndpoint() + ": " + e.getMessage());
+            }
+
+        }
 
     }
 }
