@@ -90,7 +90,7 @@ public class PushSchedulerService {
         }
 
     }
-    @Scheduled(cron = "0 * * * * *",zone = "Europe/Berlin")
+    @Scheduled(cron = "0 0 19 * * SUN",zone = "Europe/Berlin")
     public void sundaySummary(){
         LocalDate today=LocalDate.now(ZoneId.of("Europe/Berlin"));
 
