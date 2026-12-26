@@ -35,4 +35,10 @@ public class HouseholdController {
         HouseholdResponseDto household= householdService.getHousehold(id);
         return ResponseEntity.ok(household);
     }
+    @GetMapping("/invite/{inviteCode}")
+    public ResponseEntity<HouseholdResponseDto> getHouseholdByInviteCode(@PathVariable String inviteCode){
+        HouseholdResponseDto household=householdService.getHouseholdByInviteCode(inviteCode);
+        return ResponseEntity.ok(household);
+    }
+
 }

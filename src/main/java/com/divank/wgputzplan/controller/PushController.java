@@ -4,10 +4,7 @@ import com.divank.wgputzplan.dto.PushSubscriptionRequestDto;
 import com.divank.wgputzplan.service.PushService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/push")
@@ -23,4 +20,5 @@ public class PushController {
         pushService.subscribe(dto);
         return ResponseEntity.noContent().build();
     }
+
 }

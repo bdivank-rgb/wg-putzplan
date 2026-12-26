@@ -53,6 +53,13 @@ public class HouseholdService {
         return mapToDto(household);
         
     }
+    public HouseholdResponseDto getHouseholdByInviteCode(String inviteCode){
+        Household household=householdRepository.findByInviteCode(inviteCode)
+                .orElseThrow(()-> new ResourceNotFoundException(("Household with invite code " + inviteCode + " not found")));
+        return mapToDto(household);
+
+    }
+
     public HouseholdResponseDto mapToDto(Household household){
         HouseholdResponseDto dto=new HouseholdResponseDto();
         dto.setName(household.getName());
